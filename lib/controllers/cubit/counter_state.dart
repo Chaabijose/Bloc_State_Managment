@@ -1,6 +1,14 @@
 part of 'counter_cubit.dart';
 
-@immutable
-sealed class CounterState {}
+sealed class CounterState{
+  final int count;
+  CounterState(this.count);
+}
 
-final class CounterInitial extends CounterState {}
+class CounterInit extends CounterState {
+  CounterInit() : super(0);
+}
+
+class CounterUpdate extends CounterState {
+  CounterUpdate(super.count);
+}
