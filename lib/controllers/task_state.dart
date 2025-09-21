@@ -1,13 +1,13 @@
-part of 'task_cubit.dart';
+part of "task_bloc.dart";
 
 @immutable
 sealed class TaskState extends Equatable {
   final List<TaskModel> taskList;
+
   const TaskState(this.taskList);
 
   @override
-  // TODO: implement props
-  List<Object?> get props => [taskList];
+    List<Object?> get props => [taskList];
 }
 
 final class TaskInitial extends TaskState {
@@ -15,5 +15,5 @@ final class TaskInitial extends TaskState {
 }
 
 final class UpdateTask extends TaskState {
-  UpdateTask(super.taskList);
+  const UpdateTask(super.taskList);
 }

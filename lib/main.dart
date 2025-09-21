@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_counter/controllers/task_cubit.dart';
+import 'package:flutter_counter/controllers/task_bloc.dart';
+import 'package:flutter_counter/controllers/task_event.dart';
+
 void main() {
   runApp(const MyApp());
 }
@@ -50,10 +52,10 @@ class _MyHomePageState extends State<MyHomePage> {
         title: Text(widget.title),
       ),
       body: BlocProvider(
-        create: (context) => TaskCubit(),
-        child: BlocBuilder<TaskCubit, TaskState>(
+        create: (BuildContext context) => TaskBloc(),
+        child: BlocBuilder<TaskBloc, TaskState>(
           builder: (context, state) {
-            final controllerCubit = context.read<TaskCubit>();
+            final controllerCubit = context.read<TaskBloc>();
             return Padding(
               padding: const EdgeInsets.all(16.0),
               child: Column(
@@ -66,7 +68,7 @@ class _MyHomePageState extends State<MyHomePage> {
                   ElevatedButton(
                     onPressed: () {
                       if (controller.text.isNotEmpty) {
-                        controllerCubit.addTask(controller.text);
+                        controllerCubit.add(AddTaskEvent(controller.text));
                         controller.clear(); // Clear after adding
                       }
                     },
@@ -82,12 +84,12 @@ class _MyHomePageState extends State<MyHomePage> {
                           leading: Checkbox(
                               value: state.taskList[index].isCompleted,
                               onChanged: (value) {
-                                controllerCubit.toggleTask(state.taskList[index].id);
+                                controllerCubit.add(ToggleTaskEvent(state.taskList[index].id));
                               },
                           ),
                           trailing: IconButton(
                               onPressed: () {
-                                controllerCubit.removeTask(state.taskList[index].id);
+                                controllerCubit.add(RemoveTaskEvent(state.taskList[index].id));
                               },
                               icon: const Icon(Icons.delete)),
                         );
